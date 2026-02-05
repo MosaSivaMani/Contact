@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2563eb">
+    <title>Blocked Numbers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- App Bar -->
+        <header class="app-bar">
+            <div class="flex items-center gap-3">
+                <button class="icon-btn" id="backBtn" aria-label="Go back">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <h1 class="app-bar-title">Blocked Numbers</h1>
+            </div>
+            <button class="icon-btn" id="addBlockBtn" aria-label="Block a number">
+                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+            </button>
+        </header>
+
+        <!-- Info Banner -->
+        <div style="padding: 16px; background: var(--bg-secondary); margin: 16px; border-radius: 12px;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <svg width="24" height="24" fill="var(--danger-color)" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8z" />
+                </svg>
+                <div>
+                    <div style="font-weight: 500; color: var(--text-primary);">Blocked Numbers</div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary);">
+                        Blocked numbers can't call or message you
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div style="padding: 0 16px 16px;">
+            <div class="detail-card" style="text-align: center; padding: 24px;">
+                <div style="font-size: 2rem; font-weight: 700; color: var(--danger-color);" id="blockedCount">0</div>
+                <div style="font-size: 0.875rem; color: var(--text-secondary);">Numbers Blocked</div>
+            </div>
+        </div>
+
+        <!-- Blocked List -->
+        <div class="detail-section" id="blockedList"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
+                <path d="M4.93 4.93l14.14 14.14" />
+            </svg>
+            <h3>No blocked numbers</h3>
+            <p>Numbers you block will appear here</p>
+        </div>
+
+        <!-- Bottom padding -->
+        <div style="height: 80px;"></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                <span>Contacts</span>
+            </a>
+            <a href="reminders.html" class="nav-item">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                </svg>
+                <span>Reminders</span>
+            </a>
+            <a href="settings.html" class="nav-item">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z" />
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Add Block Modal -->
+    <div class="modal-overlay" id="addBlockModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Block a Number</h2>
+                <button class="modal-close" id="closeModal">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+            <div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" id="blockPhone" class="form-input" placeholder="+1 123-456-7890">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Name (Optional)</label>
+                    <input type="text" id="blockName" class="form-input" placeholder="Caller name">
+                </div>
+                <button id="confirmBlock" style="width: 100%; padding: 14px; background: var(--danger-color); 
+          color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 500; cursor: pointer;">
+                    Block Number
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/contacts.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/blocked.js"></script>
+    <script>
+        $(document).ready(function () {
+            function render() {
+                const blocked = BlockedNumbers.getAll();
+                const $list = $('#blockedList');
+                const $empty = $('#emptyState');
+
+                $('#blockedCount').text(blocked.length);
+
+                if (blocked.length === 0) {
+                    $list.hide();
+                    $empty.show();
+                    return;
+                }
+
+                $list.show();
+                $empty.hide();
+
+                let html = '';
+                blocked.forEach(item => {
+                    html += BlockedNumbers.renderBlockedCard(item);
+                });
+                $list.html(html);
+            }
+
+            // Back button
+            $('#backBtn').on('click', () => window.history.back());
+
+            // Add block modal
+            $('#addBlockBtn').on('click', () => {
+                $('#blockPhone').val('');
+                $('#blockName').val('');
+                $('#addBlockModal').addClass('active');
+            });
+
+            $('#closeModal, #addBlockModal').on('click', function (e) {
+                if (e.target === this || $(this).hasClass('modal-close')) {
+                    $('#addBlockModal').removeClass('active');
+                }
+            });
+
+            // Confirm block
+            $('#confirmBlock').on('click', function () {
+                const phone = $('#blockPhone').val().trim();
+                const name = $('#blockName').val().trim() || 'Unknown';
+
+                if (!phone) {
+                    App.showSnackbar('Please enter a phone number');
+                    return;
+                }
+
+                if (BlockedNumbers.isBlocked(phone)) {
+                    App.showSnackbar('This number is already blocked');
+                    return;
+                }
+
+                BlockedNumbers.block(phone, null, name);
+                App.showSnackbar('Number blocked');
+                $('#addBlockModal').removeClass('active');
+                render();
+            });
+
+            // Unblock
+            $(document).on('click', '.unblock-btn', function () {
+                const id = $(this).data('id');
+                const item = BlockedNumbers.unblockById(id);
+                if (item) {
+                    App.showSnackbar(`${item.phone} unblocked`, 'Undo', () => {
+                        BlockedNumbers.block(item.phone, item.contactId, item.name);
+                        render();
+                    });
+                    render();
+                }
+            });
+
+            // Initial render
+            render();
+        });
+    </script>
+</body>
+
+</html>

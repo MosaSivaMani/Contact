@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#10b981">
+  <meta name="description" content="My Personal Contacts App - Manage your contacts">
+  <title>My Contacts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    /* Swipe to Call Styles */
+    .swipeable-contact {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+    
+    .swipe-actions {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      z-index: 1;
+    }
+    
+    .swipeable-contact.swiped .swipe-actions {
+      transform: translateX(0);
+    }
+    
+    .swipe-action-btn {
+      width: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--success-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .swipe-action-btn.call-btn {
+      background: var(--success-color);
+    }
+    
+    .swipe-action-btn.call-btn:hover {
+      background: #059669;
+    }
+    
+    .swipe-action-btn svg {
+      width: 28px;
+      height: 28px;
+      margin-bottom: 4px;
+    }
+    
+    .swipe-action-btn span {
+      font-size: 11px;
+      font-weight: 500;
+    }
+    
+    .swipe-overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 40px;
+      background: linear-gradient(to right, rgba(0,0,0,0.05), transparent);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    
+    .swipeable-contact.swiped .swipe-overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- App Bar -->
+    <header class="app-bar">
+      <div class="flex items-center gap-3">
+        <div class="profile-avatar" id="profileAvatar" onclick="window.location.href='profile.html'"
+          style="cursor: pointer;">M</div>
+        <h1 class="app-bar-title">Contacts</h1>
+      </div>
+      <div class="app-bar-actions">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="menuBtn" aria-label="More options">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="12" cy="19" r="2" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter Chips -->
+    <div class="filter-chips" id="filterChips">
+      <button class="chip active" data-filter="all">
+        <div class="chip-icon">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" />
+          </svg>
+        </div>
+        <span class="chip-label">All</span>
+        <span class="chip-count" data-count="all">0</span>
+      </button>
+      <button class="chip" data-filter="favorites">
+        <div class="chip-icon">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+          </svg>
+        </div>
+        <span class="chip-label">Favorites</span>
+        <span class="chip-count" data-count="favorites">0</span>
+      </button>
+      <button class="chip" data-filter="family">
+        <div class="chip-icon">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+          </svg>
+        </div>
+        <span class="chip-label">Family</span>
+        <span class="chip-count" data-count="family">0</span>
+      </button>
+      <button class="chip" data-filter="work">
+        <div class="chip-icon">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z" />
+          </svg>
+        </div>
+        <span class="chip-label">Work</span>
+        <span class="chip-count" data-count="work">0</span>
+      </button>
+      <button class="chip" data-filter="friends">
+        <div class="chip-icon">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" />
+          </svg>
+        </div>
+        <span class="chip-label">Friends</span>
+        <span class="chip-count" data-count="friends">0</span>
+      </button>
+      <button class="chip" data-filter="emergency">
+        <div class="chip-icon">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" />
+          </svg>
+        </div>
+        <span class="chip-label">Emergency</span>
+        <span class="chip-count" data-count="emergency">0</span>
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container hidden" id="searchContainer">
+      <div class="search-bar">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.35-4.35" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search contacts" aria-label="Search contacts">
+        <button class="icon-btn" id="clearSearch" style="display: none; width: 32px; height: 32px;"
+          aria-label="Clear search">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Contact List -->
+    <div class="contact-list" id="contactList"></div>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState" style="display: none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+      <h3>Your contacts list is empty</h3>
+      <p id="emptyMessage">Start building your personal contact list!</p>
+    </div>
+
+    <!-- FAB -->
+    <button class="fab" id="fabAdd" aria-label="Add contact">
+      <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+      </svg>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item active">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+        </svg>
+        <span>Contacts</span>
+      </a>
+      <button class="nav-item" id="navAdd">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+        <span>Add</span>
+      </button>
+      <a href="settings.html" class="nav-item">
+        <svg fill="currentColor" viewBox="0 0 24 24">
+          <path
+            d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" />
+        </svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+    <!-- Dropdown Menu -->
+    <div class="modal-overlay" id="menuOverlay">
+      <div class="modal" style="position: absolute; top: 60px; right: 16px; width: 200px; padding: 8px;">
+        <button class="settings-item" style="margin: 0;" id="menuSort">
+          <div class="left">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M3 6h18M3 12h12M3 18h6" />
+            </svg>
+            <span class="text">Sort contacts</span>
+          </div>
+        </button>
+        <button class="settings-item" style="margin: 0;" id="menuDuplicates">
+          <div class="left">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            </svg>
+            <span class="text">Find duplicates</span>
+          </div>
+        </button>
+        <button class="settings-item" style="margin: 0;" id="menuReminders">
+          <div class="left">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="text">Reminders</span>
+          </div>
+        </button>
+        <button class="settings-item" style="margin: 0;" id="menuPrivate">
+          <div class="left">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+            <span class="text">Private contacts</span>
+          </div>
+        </button>
+        <button class="settings-item" style="margin: 0;" id="menuBlocked">
+          <div class="left">
+            <svg class="icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+            <span class="text">Blocked numbers</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sort Modal -->
+    <div class="modal-overlay" id="sortModal">
+      <div class="modal" style="width: 280px;">
+        <div class="modal-header">
+          <h2 class="modal-title">Sort by</h2>
+          <button class="modal-close" id="closeSortModal">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+        </div>
+        <div>
+          <button class="settings-item" style="margin: 0;" data-sort="asc">
+            <div class="left">
+              <span class="text">A to Z</span>
+            </div>
+            <svg id="sortAscCheck" width="20" height="20" fill="var(--accent-primary)" viewBox="0 0 24 24">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+          </button>
+          <button class="settings-item" style="margin: 0;" data-sort="desc">
+            <div class="left">
+              <span class="text">Z to A</span>
+            </div>
+            <svg id="sortDescCheck" width="20" height="20" fill="var(--accent-primary)" viewBox="0 0 24 24"
+              style="display: none;">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Duplicates Modal -->
+    <div class="modal-overlay" id="duplicatesModal">
+      <div class="modal" style="width: 360px; max-height: 80vh;">
+        <div class="modal-header">
+          <h2 class="modal-title">Duplicate Contacts</h2>
+          <button class="modal-close" id="closeDuplicatesModal">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="duplicatesList"></div>
+        </div>
+        <div class="modal-footer" id="duplicatesFooter" style="display: none;">
+          <button class="btn-secondary" id="mergeAllBtn"
+            style="width: 100%; padding: 12px; background: var(--accent-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 500;">
+            Merge All Duplicates
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Private Contacts PIN Modal -->
+    <div class="modal-overlay" id="pinModal">
+      <div class="modal" style="width: 320px;">
+        <div class="modal-header">
+          <h2 class="modal-title">Private Contacts</h2>
+          <button class="modal-close" id="closePinModal">
+            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+            </svg>
+          </button>
+        </div>
+        <div id="pinContent"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Personal Profile Modal -->
+  <div class="modal-overlay" id="personalModal">
+    <div class="modal" style="width: 400px; max-height: 90vh; overflow-y: auto;">
+      <div class="modal-header">
+        <h2 class="modal-title">My Profile</h2>
+        <button class="modal-close" id="closePersonalModal">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Profile Info -->
+      <div style="padding: 20px; text-align: center;">
+        <div class="profile-avatar" style="width: 70px; height: 70px; margin: 0 auto 15px;" id="personalAvatar">M</div>
+        <h3 id="personalName">My Profile</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 20px;" id="personalDescription">Personal Contacts App</p>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+          <button id="editProfileBtn"
+            style="background: var(--accent-primary); color: white; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; flex: 1;">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              style="margin-right: 6px; vertical-align: middle;">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            Edit
+          </button>
+          <button id="profileSettingsBtn"
+            style="background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); padding: 10px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; flex: 1;"
+            onclick="window.location.href='settings.html'">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              style="margin-right: 6px; vertical-align: middle;">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div style="padding: 0 20px 20px;">
+        <h4 style="margin-bottom: 15px;">Your Stats</h4>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+          <div class="stat-card" id="contactsStat"
+            style="text-align: center; padding: 15px; background: var(--bg-secondary); border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+            onclick="showContactsView()">
+            <div style="font-size: 20px; font-weight: 700; color: var(--accent-primary);" id="personalContacts">0</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">Contacts</div>
+            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">View All</div>
+          </div>
+          <div class="stat-card" id="favoritesStat"
+            style="text-align: center; padding: 15px; background: var(--bg-secondary); border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+            onclick="showFavoritesView()">
+            <div style="font-size: 20px; font-weight: 700; color: var(--warning-color);" id="personalFavorites">0</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">Favorites</div>
+            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">View All</div>
+          </div>
+          <div class="stat-card" id="remindersStat"
+            style="text-align: center; padding: 15px; background: var(--bg-secondary); border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+            onclick="window.location.href='reminders.html'">
+            <div style="font-size: 20px; font-weight: 700; color: var(--success-color);" id="personalReminders">0</div>
+            <div style="font-size: 12px; color: var(--text-tertiary);">Reminders</div>
+            <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">View All</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Code -->
+      <div style="padding: 0 20px 20px;">
+        <h4 style="margin-bottom: 15px;">Share Profile</h4>
+        <div style="text-align: center; padding: 20px; background: var(--bg-secondary); border-radius: 8px;">
+          <div id="qrCode"
+            style="width: 140px; height: 140px; margin: 0 auto; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+            <!-- QR will be generated here -->
+          </div>
+          <p style="margin: 12px 0 16px 0; font-size: 12px; color: var(--text-secondary);">Scan to share your profile
+          </p>
+
+          <!-- QR Action Buttons -->
+          <div style="display: flex; gap: 8px; justify-content: center;">
+            <button id="downloadQrBtn"
+              style="background: var(--accent-primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7,10 12,15 17,10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download
+            </button>
+            <button id="shareQrBtn"
+              style="background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color); padding: 8px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 4px;">
+              <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="M8.59 13.51l6.83 3.98" />
+                <path d="M15.41 6.51l-6.82 3.98" />
+              </svg>
+              Share
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/contacts.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/reminders.js"></script>
+  <script src="js/duplicates.js"></script>
+  <script src="js/insights.js"></script>
+  <script src="js/privacy.js"></script>
+  <script src="js/smartFeatures.js"></script>
+  <script src="js/blocked.js"></script>
+  <script>
+    $(document).ready(function () {
+      console.log('Document ready fired');
+      App.init(); // Initialize the app
+      let currentFilter = 'all';
+      let currentSort = 'asc';
+      let searchQuery = '';
+
+      // Render contacts
+      function renderContacts() {
+        let contacts = Contacts.getAll();
+
+        // Apply search
+        if (searchQuery) {
+          contacts = Contacts.search(searchQuery);
+        }
+
+        // Apply filter
+        contacts = Contacts.filter(contacts, currentFilter);
+
+        // Apply sort
+        contacts = Contacts.sort(contacts, currentSort);
+
+        const $list = $('#contactList');
+        const $empty = $('#emptyState');
+
+        if (contacts.length === 0) {
+          $list.hide();
+          $empty.show();
+          $('#emptyMessage').text(
+            searchQuery ? 'No contacts match your search' :
+              currentFilter !== 'all' ? `No ${currentFilter} contacts` :
+                'Add your first contact to get started'
+          );
+          return;
+        }
+
+        $empty.hide();
+        $list.show();
+
+        // Group by letter
+        const grouped = Contacts.groupByLetter(contacts);
+        let html = '';
+
+        Object.keys(grouped).sort().forEach(letter => {
+          html += `<div class="letter-header">${letter}</div>`;
+          grouped[letter].forEach(contact => {
+            const initials = App.getInitials(contact.firstName, contact.lastName);
+            html += `
+              <div class="contact-item swipeable-contact" data-id="${contact.id}" data-phone="${contact.phone || ''}">
+                <div class="swipe-overlay">
+                  <svg width="20" height="20" fill="var(--success-color)" viewBox="0 0 24 24">
+                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                  </svg>
+                </div>
+                <div class="contact-content" style="position: relative; z-index: 2; background: var(--card-bg);">
+                  <div class="avatar" style="background-color: ${App.getAvatarColor(contact.firstName + contact.lastName)}; color: white;">
+                    ${contact.avatar ? `<img src="${contact.avatar}" alt="">` : initials}
+                  </div>
+                  <div class="contact-info">
+                    <div class="contact-name">${contact.firstName} ${contact.lastName}</div>
+                    <div class="contact-phone">${contact.phone || 'No phone'}</div>
+                  </div>
+                  ${contact.isFavorite ? `
+                    <svg class="favorite-icon" width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+                    </svg>
+                  ` : ''}
+                </div>
+                <div class="swipe-actions">
+                  <button class="swipe-action-btn call-btn" data-action="call" data-id="${contact.id}">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
+                    </svg>
+                    <span>Call</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          });
+        });
+
+        $list.html(html);
+        updateFilterCounts();
+      }
+
+      // Update filter counts
+      function updateFilterCounts() {
+        const contacts = Contacts.getAll();
+        const counts = {
+          all: contacts.length,
+          favorites: contacts.filter(c => c.isFavorite).length,
+          family: contacts.filter(c => c.category === 'family').length,
+          work: contacts.filter(c => c.category === 'work').length,
+          friends: contacts.filter(c => c.category === 'friends').length,
+          emergency: contacts.filter(c => c.emergency).length
+        };
+        Object.keys(counts).forEach(key => {
+          $(`[data-count="${key}"]`).text(counts[key]);
+        });
+      }
+
+      // Search functionality
+      const debouncedSearch = App.debounce(function (query) {
+        searchQuery = query;
+        renderContacts();
+      }, 300);
+
+      $('#searchInput').on('input', function () {
+        const query = $(this).val();
+        $('#clearSearch').toggle(query.length > 0);
+        debouncedSearch(query);
+      });
+
+      $('#clearSearch').on('click', function () {
+        $('#searchInput').val('');
+        $(this).hide();
+        searchQuery = '';
+        renderContacts();
+      });
+
+      // Search toggle
+      $('#searchToggle').on('click', function () {
+        const $searchContainer = $('#searchContainer');
+        $searchContainer.toggleClass('hidden');
+
+        if (!$searchContainer.hasClass('hidden')) {
+          // Focus search input when shown
+          setTimeout(() => $('#searchInput').focus(), 300);
+        } else {
+          // Clear search when hiding
+          $('#searchInput').val('');
+          $('#clearSearch').hide();
+          searchQuery = '';
+          renderContacts();
+        }
+      });
+
+      // Filter chips
+      $('#filterChips').on('click', '.chip', function () {
+        $('.chip').removeClass('active');
+        $(this).addClass('active');
+        currentFilter = $(this).data('filter');
+        renderContacts();
+      });
+
+      // Contact click - navigate to detail
+      $(document).on('click', '.contact-item .contact-content, .recent-contact', function (e) {
+        // Don't navigate if clicking on swipe action
+        if ($(e.target).closest('.swipe-action-btn').length) return;
+        
+        const id = $(this).closest('.contact-item, .recent-contact').attr('data-id');
+        if (id) {
+          sessionStorage.setItem('selectedContactId', id);
+          window.location.href = 'contact.html';
+        }
+      });
+
+      // Swipe to Call functionality
+      let touchStartX = 0;
+      let touchEndX = 0;
+      let currentSwipedItem = null;
+
+      $(document).on('touchstart', '.swipeable-contact', function (e) {
+        touchStartX = e.originalEvent.touches[0].clientX;
+        currentSwipedItem = $(this);
+      });
+
+      $(document).on('touchend', '.swipeable-contact', function (e) {
+        const contactItem = $(this);
+        touchEndX = e.originalEvent.changedTouches[0].clientX;
+        const swipeThreshold = 50;
+        
+        // Close other swiped items
+        $('.swipeable-contact').not(contactItem).removeClass('swiped');
+        
+        if (touchStartX - touchEndX > swipeThreshold) {
+          // Swipe left - show call button
+          contactItem.addClass('swiped');
+        } else if (touchEndX - touchStartX > swipeThreshold) {
+          // Swipe right - hide call button
+          contactItem.removeClass('swiped');
+        }
+      });
+
+      // Click on call button
+      $(document).on('click', '.swipe-action-btn.call-btn', function (e) {
+        e.stopPropagation();
+        const contactId = $(this).data('id');
+        const contact = Contacts.getById(contactId);
+        
+        if (contact && contact.phone) {
+          // Initiate call
+          const phoneNumber = contact.phone.replace(/\D/g, '');
+          window.location.href = `tel:${phoneNumber}`;
+          
+          // Track the call
+          Contacts.update(contactId, { lastInteraction: new Date().toISOString() });
+          App.showSnackbar(`Calling ${contact.firstName} ${contact.lastName}...`);
+        } else {
+          App.showSnackbar('No phone number available');
+        }
+        
+        // Close swipe
+        $(this).closest('.swipeable-contact').removeClass('swiped');
+      });
+
+      // Close swipe when clicking elsewhere
+      $(document).on('click', function (e) {
+        if (!$(e.target).closest('.swipeable-contact').length) {
+          $('.swipeable-contact').removeClass('swiped');
+        }
+      });
+
+      // FAB and Nav Add
+      $('#fabAdd, #navAdd').on('click', function () {
+        App.navigate('add.html');
+      });
+
+      // Menu toggle
+      $('#menuBtn').on('click', function (e) {
+        e.stopPropagation();
+        $('#menuOverlay').addClass('active');
+      });
+
+      $('#menuOverlay').on('click', function (e) {
+        if (e.target === this) {
+          $(this).removeClass('active');
+        }
+      });
+
+      // Sort modal
+      $('#menuSort').on('click', function () {
+        $('#menuOverlay').removeClass('active');
+        $('#sortAscCheck').toggle(currentSort === 'asc');
+        $('#sortDescCheck').toggle(currentSort === 'desc');
+        $('#sortModal').addClass('active');
+      });
+
+      $('#closeSortModal').on('click', function () {
+        $('#sortModal').removeClass('active');
+      });
+
+      $('#sortModal').on('click', function (e) {
+        if (e.target === this) $(this).removeClass('active');
+      });
+
+      $('[data-sort]').on('click', function () {
+        currentSort = $(this).data('sort');
+        $('#sortAscCheck').toggle(currentSort === 'asc');
+        $('#sortDescCheck').toggle(currentSort === 'desc');
+        renderContacts();
+        $('#sortModal').removeClass('active');
+      });
+
+      // Duplicates
+      $('#menuDuplicates').on('click', function () {
+        $('#menuOverlay').removeClass('active');
+        const groups = Duplicates.findAllDuplicates();
+        const $list = $('#duplicatesList');
+
+        if (groups.length === 0) {
+          $list.html('<p style="text-align: center; color: var(--text-secondary); padding: 32px;">No duplicates found!</p>');
+          $('#duplicatesFooter').hide();
+        } else {
+          let html = '';
+          groups.forEach(group => {
+            group.duplicates.forEach(dup => {
+              html += Duplicates.renderComparisonUI(group.primary, dup);
+            });
+          });
+          $list.html(html);
+          $('#duplicatesFooter').show();
+        }
+
+        $('#duplicatesModal').addClass('active');
+      });
+
+      $('#closeDuplicatesModal').on('click', function () {
+        $('#duplicatesModal').removeClass('active');
+      });
+
+      $('#duplicatesModal').on('click', function (e) {
+        if (e.target === this) $(this).removeClass('active');
+      });
+
+      // Merge duplicates
+      $(document).on('click', '.btn-merge', function () {
+        const primaryId = $(this).data('primary');
+        const secondaryId = $(this).data('secondary');
+        Duplicates.merge(primaryId, secondaryId);
+        App.showSnackbar('Contacts merged');
+        $('#duplicatesModal').removeClass('active');
+        renderContacts();
+        renderRecent();
+      });
+
+      // Merge all duplicates
+      $('#mergeAllBtn').on('click', function () {
+        const mergedCount = Duplicates.mergeAll();
+        App.showSnackbar(`Merged ${mergedCount} duplicate contacts`);
+        $('#duplicatesModal').removeClass('active');
+        renderContacts();
+        renderRecent();
+      });
+
+      $(document).on('click', '.btn-keep-both', function () {
+        $(this).closest('.duplicate-card').fadeOut();
+      });
+
+      // Reminders
+      $('#menuReminders').on('click', function () {
+        $('#menuOverlay').removeClass('active');
+        App.navigate('reminders.html');
+      });
+
+      // Blocked numbers
+      $('#menuBlocked').on('click', function () {
+        $('#menuOverlay').removeClass('active');
+        App.navigate('blocked.html');
+      });
+
+      // Private contacts
+      $('#menuPrivate').on('click', function () {
+        $('#menuOverlay').removeClass('active');
+
+        if (!Privacy.isEnabled()) {
+          // Setup PIN
+          $('#pinContent').html(`
+            <div class="pin-container">
+              <p style="color: var(--text-secondary); margin-bottom: 24px; text-align: center;">
+                Set a 4-digit PIN to protect private contacts
+              </p>
+              <input type="password" id="newPin" maxlength="4" placeholder="Enter PIN" 
+                style="width: 100%; padding: 16px; text-align: center; font-size: 1.5rem; letter-spacing: 8px; 
+                border: 2px solid var(--border-color); border-radius: 12px; background: var(--bg-primary); 
+                color: var(--text-primary);">
+              <button id="setPin" style="width: 100%; margin-top: 16px; padding: 14px; background: var(--accent-primary); 
+                color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 500; cursor: pointer;">
+                Set PIN
+              </button>
+            </div>
+          `);
+        } else if (Privacy.isLocked()) {
+          // Enter PIN
+          const pinUI = Privacy.renderPinEntry(
+            () => {
+              $('#pinModal').removeClass('active');
+              App.showSnackbar('Private contacts unlocked');
+              renderContacts();
+            },
+            () => $('#pinModal').removeClass('active')
+          );
+          $('#pinContent').html(pinUI.html);
+          pinUI.init($('#pinContent')[0]);
+        } else {
+          // Already unlocked - show options
+          $('#pinContent').html(`
+            <div style="padding: 16px;">
+              <p style="color: var(--text-secondary); margin-bottom: 16px;">
+                Private contacts are unlocked. ${Privacy.getPrivateCount()} private contact(s).
+              </p>
+              <button id="lockNow" style="width: 100%; padding: 14px; background: var(--accent-primary); 
+                color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: 500; cursor: pointer; margin-bottom: 8px;">
+                Lock Now
+              </button>
+              <button id="disablePrivacy" style="width: 100%; padding: 14px; background: var(--chip-bg); 
+                color: var(--text-primary); border: none; border-radius: 12px; font-size: 1rem; cursor: pointer;">
+                Disable Privacy Mode
+              </button>
+            </div>
+          `);
+        }
+
+        $('#pinModal').addClass('active');
+      });
+
+      $(document).on('click', '#setPin', function () {
+        const pin = $('#newPin').val();
+        if (pin.length === 4 && /^\d+$/.test(pin)) {
+          Privacy.setupPin(pin);
+          $('#pinModal').removeClass('active');
+          App.showSnackbar('PIN set! Privacy mode enabled.');
+        } else {
+          App.showSnackbar('Please enter 4 digits');
+        }
+      });
+
+      $(document).on('click', '#lockNow', function () {
+        Privacy.lock();
+        $('#pinModal').removeClass('active');
+        App.showSnackbar('Private contacts locked');
+        renderContacts();
+      });
+
+      $(document).on('click', '#disablePrivacy', function () {
+        Privacy.disable();
+        $('#pinModal').removeClass('active');
+        App.showSnackbar('Privacy mode disabled');
+        renderContacts();
+      });
+
+      $('#closePinModal').on('click', function () {
+        $('#pinModal').removeClass('active');
+      });
+
+      $('#pinModal').on('click', function (e) {
+        if (e.target === this) $(this).removeClass('active');
+      });
+
+      // Profile avatar click - show personal settings and QR
+      $('#profileAvatar').on('click', function () {
+        console.log('Profile avatar clicked');
+        loadPersonalData();
+        $('#personalModal').addClass('active');
+        console.log('Modal opened, setting up edit button handler');
+
+        // Set up edit button handler when modal opens
+        $('#editProfileBtn').off('click').on('click', function () {
+          console.log('Edit profile button clicked - handler fired!');
+          const currentName = $('#personalName').text();
+          const currentDescription = $('#personalDescription').text();
+          console.log('Current name:', currentName, 'Current description:', currentDescription);
+
+          const newName = prompt('Enter your name:', currentName);
+          console.log('New name entered:', newName);
+          if (newName !== null && newName.trim() !== '') {
+            const newDescription = prompt('Enter a description:', currentDescription);
+            console.log('New description entered:', newDescription);
+            if (newDescription !== null) {
+              // Save to settings
+              const settings = App.storage.get(App.KEYS.SETTINGS) || {};
+              settings.userName = newName.trim();
+              settings.userDescription = newDescription.trim();
+              App.storage.set(App.KEYS.SETTINGS, settings);
+              console.log('Settings saved:', settings);
+
+              // Update display
+              loadPersonalData();
+              App.showSnackbar('Profile updated successfully!');
+            }
+          }
+        });
+        console.log('Edit button handler set up');
+
+        // Set up QR actions
+        setTimeout(function () {
+          setupQRActions();
+        }, 500); // Wait for QR to generate
+      });
+
+      $('#closePersonalModal').on('click', function () {
+        $('#personalModal').removeClass('active');
+      });
+
+      $('#personalModal').on('click', function (e) {
+        if (e.target === this) $(this).removeClass('active');
+      });
+
+      // Load personal data for modal
+      function loadPersonalData() {
+        console.log('Loading personal data');
+        // Get user data (could be stored in settings or use defaults)
+        const settings = App.storage.get(App.KEYS.SETTINGS) || {};
+        const userName = settings.userName || 'My Profile';
+        const userDescription = settings.userDescription || 'Personal Contacts App';
+
+        console.log('User name:', userName);
+        console.log('User description:', userDescription);
+
+        // Update profile info
+        $('#personalName').text(userName);
+        $('#personalDescription').text(userDescription);
+        $('#personalAvatar').text(userName.charAt(0).toUpperCase());
+
+        // Get stats
+        const contacts = Contacts.getAll();
+        const favorites = contacts.filter(c => c.isFavorite).length;
+        const reminders = Reminders.getAll().filter(r => !r.isCompleted).length;
+
+        console.log('Contacts:', contacts.length, 'Favorites:', favorites, 'Reminders:', reminders);
+
+        // Update stats
+        $('#personalContacts').text(contacts.length);
+        $('#personalFavorites').text(favorites);
+        $('#personalReminders').text(reminders);
+
+        // Generate QR code
+        generatePersonalQR(userName, userDescription);
+      }
+
+      // Generate QR code for personal profile
+      function generatePersonalQR(name, description) {
+        const qrContainer = document.getElementById('qrCode');
+        qrContainer.innerHTML = ''; // Clear existing content
+
+        // Create a simple contact info string for QR
+        const contactInfo = `${name} - ${description}`;
+
+        // Check if QRious library is available
+        if (typeof QRious !== 'undefined') {
+          try {
+            // Create canvas element for QR code
+            const canvas = document.createElement('canvas');
+            canvas.style.borderRadius = '6px';
+            qrContainer.appendChild(canvas);
+
+            // Generate QR code using QRious
+            new QRious({
+              element: canvas,
+              value: contactInfo,
+              size: 140,
+              foreground: '#1e293b',
+              background: '#ffffff',
+              level: 'M',
+              padding: 4
+            });
+          } catch (error) {
+            console.error('QR generation error:', error);
+            showQRFallback();
+          }
+        } else {
+          showQRFallback();
+        }
+
+        function showQRFallback() {
+          // Fallback when QRious library not available
+          qrContainer.innerHTML = `
+            <div style="text-align: center; color: #666; font-size: 12px;">
+              <div style="font-size: 36px; margin-bottom: 6px;">📱</div>
+              <div>QR Code</div>
+              <div style="font-size: 10px;">Coming Soon</div>
+            </div>
+          `;
+        }
+      }
+
+      // Connected Features Functions
+      function showContactsView() {
+        $('#personalModal').removeClass('active');
+        // Filter to show all contacts (this would be handled by the main contacts view)
+        App.showSnackbar('Showing all contacts');
+      }
+
+      function showFavoritesView() {
+        $('#personalModal').removeClass('active');
+        // Filter to show only favorites (this would be handled by the main contacts view)
+        App.showSnackbar('Showing favorite contacts');
+      }
+
+      // QR Code Actions
+      function setupQRActions() {
+        // Download QR Code
+        $('#downloadQrBtn').on('click', function () {
+          const canvas = document.querySelector('#qrCode canvas');
+          if (canvas) {
+            const link = document.createElement('a');
+            link.download = 'my-profile-qr.png';
+            link.href = canvas.toDataURL();
+            link.click();
+            App.showSnackbar('QR code downloaded!');
+          } else {
+            App.showSnackbar('QR code not available for download');
+          }
+        });
+
+        // Share QR Code
+        $('#shareQrBtn').on('click', function () {
+          const canvas = document.querySelector('#qrCode canvas');
+          if (canvas && navigator.share) {
+            canvas.toBlob(function (blob) {
+              const file = new File([blob], 'my-profile-qr.png', { type: 'image/png' });
+              navigator.share({
+                title: 'My Profile QR Code',
+                text: 'Scan to view my contact profile',
+                files: [file]
+              });
+            });
+          } else if (canvas) {
+            // Fallback: copy to clipboard or show message
+            App.showSnackbar('Sharing not supported, try downloading instead');
+          } else {
+            App.showSnackbar('QR code not available for sharing');
+          }
+        });
+      }
+
+      // Initial render
+      // Check for initial filter from profile page
+      const initialFilter = sessionStorage.getItem('initialFilter');
+      if (initialFilter) {
+        sessionStorage.removeItem('initialFilter');
+        // Use timeout to ensure handlers are ready
+        setTimeout(() => {
+          $(`.chip[data-filter="${initialFilter}"]`).trigger('click');
+        }, 100);
+      } else {
+        renderContacts();
+      }
+    });
+  </script>
+
+  <footer style="text-align: center; padding: 10px; font-size: 12px; color: var(--text-tertiary);">
+    My Personal Contacts App - Customized Version
+  </footer>
+</body>
+
+</html>

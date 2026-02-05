@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#2563eb">
+    <title>Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- App Bar -->
+        <header class="app-bar">
+            <div class="flex items-center gap-3">
+                <button class="icon-btn" id="backBtn" aria-label="Go back">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <h1 class="app-bar-title">Settings</h1>
+            </div>
+        </header>
+
+        <!-- Settings List -->
+        <div class="settings-list">
+            <!-- Display -->
+            <div class="settings-group-title">Display</div>
+            <div class="settings-group">
+                <div class="settings-item">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-blue">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        </div>
+                        <span class="text">Dark Mode</span>
+                    </div>
+                    <div class="toggle-switch" id="darkModeToggle" data-theme-toggle>
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="settings-group-title">Features</div>
+            <div class="settings-group">
+                <div class="settings-item" id="privacySettings">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-green">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                        </div>
+                        <span class="text">Privacy Mode</span>
+                    </div>
+                    <div class="toggle-switch" id="privacyToggle">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="settings-group-title">Data Management</div>
+            <div class="settings-group">
+                <button class="settings-item" id="exportBtn">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-gray">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                        </div>
+                        <span class="text">Export Contacts</span>
+                    </div>
+                    <svg class="chevron-right" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+
+                <button class="settings-item" id="importBtn">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-gray">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                        </div>
+                        <span class="text">Import Contacts</span>
+                    </div>
+                    <svg class="chevron-right" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+
+                <button class="settings-item" id="backupBtn">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-gray">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+                                <polyline points="17 21 17 13 7 13 7 21" />
+                                <polyline points="7 3 7 8 15 8" />
+                            </svg>
+                        </div>
+                        <span class="text">Backup & Restore</span>
+                    </div>
+                    <svg class="chevron-right" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-group-title">Danger Zone</div>
+            <div class="settings-group">
+                <button class="settings-item" id="resetBtn">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-red">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <polyline points="23 4 23 10 17 10" />
+                                <polyline points="1 20 1 14 7 14" />
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                            </svg>
+                        </div>
+                        <span class="text" style="color: var(--danger-color);">Reset All Data</span>
+                    </div>
+                    <svg class="chevron-right" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- About -->
+            <div class="settings-group-title">About</div>
+            <div class="settings-group">
+                <div class="settings-item" style="cursor: default;">
+                    <div class="left">
+                        <div class="setting-icon-box icon-box-gray">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="16" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                        </div>
+                        <span class="text">Version 1.0.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="detail-card"
+                style="margin-top: 24px; border: none; box-shadow: none; background: transparent; padding: 0;">
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: center;">
+                    <div
+                        style="background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-primary);"
+                            id="totalContacts">0</div>
+                        <div style="font-size: 0.75rem; color: var(--text-tertiary);">Contacts</div>
+                    </div>
+                    <div
+                        style="background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--warning-color);"
+                            id="totalFavorites">0</div>
+                        <div style="font-size: 0.75rem; color: var(--text-tertiary);">Favorites</div>
+                    </div>
+                    <div
+                        style="background: var(--card-bg); padding: 16px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--success-color);"
+                            id="totalReminders">0</div>
+                        <div style="font-size: 0.75rem; color: var(--text-tertiary);">Reminders</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom padding -->
+        <div style="height: 80px;"></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                </svg>
+                <span>Contacts</span>
+            </a>
+            <button class="nav-item" id="navAdd">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+                </svg>
+                <span>Add</span>
+            </button>
+            <button class="nav-item active">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z" />
+                </svg>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal" style="width: 300px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Export Contacts</h2>
+                <button class="modal-close" id="closeExportModal">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button class="settings-item" style="margin: 0;" id="exportCSV">
+                    <div class="left">
+                        <span style="font-size: 1.5rem;">📄</span>
+                        <span class="text">Export as CSV</span>
+                    </div>
+                </button>
+                <button class="settings-item" style="margin: 0;" id="exportVCF">
+                    <div class="left">
+                        <span style="font-size: 1.5rem;">📇</span>
+                        <span class="text">Export as vCard (vcf)</span>
+                    </div>
+                </button>
+                <button class="settings-item" style="margin: 0;" id="exportJSON">
+                    <div class="left">
+                        <span style="font-size: 1.5rem;">📋</span>
+                        <span class="text">Export as JSON</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Reset Modal -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal" style="width: 320px;">
+            <div class="modal-header">
+                <h2 class="modal-title" style="color: var(--danger-color);">Reset All Data?</h2>
+                <button class="modal-close" id="closeResetModal">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                This will permanently delete all contacts, reminders, and settings. This action cannot be undone.
+            </p>
+            <div style="display: flex; gap: 12px;">
+                <button id="cancelReset" style="flex: 1; padding: 12px; background: var(--chip-bg); 
+          color: var(--text-primary); border: none; border-radius: 12px; cursor: pointer;">
+                    Cancel
+                </button>
+                <button id="confirmReset" style="flex: 1; padding: 12px; background: var(--danger-color); 
+          color: white; border: none; border-radius: 12px; cursor: pointer;">
+                    Reset
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Setup Modal -->
+    <div class="modal-overlay" id="privacySetupModal">
+        <div class="modal" style="width: 320px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Setup Privacy Mode</h2>
+                <button class="modal-close" id="closePrivacyModal">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                    </svg>
+                </button>
+            </div>
+            <div id="privacyContent"></div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/contacts.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/reminders.js"></script>
+    <script src="js/privacy.js"></script>
+    <script>
+        $(document).ready(function () {
+            // Load settings
+            function loadSettings() {
+                const settings = App.storage.get(App.KEYS.SETTINGS) || {};
+                const isDark = Theme.isDark();
+                const isAuto = Theme.getCurrent() === 'auto';
+
+                $('#darkModeToggle').toggleClass('active', isDark);
+                $('#privacyToggle').toggleClass('active', Privacy.isEnabled());
+
+                // Stats
+                const contacts = Contacts.getAll();
+                $('#totalContacts').text(contacts.length);
+                $('#totalFavorites').text(contacts.filter(c => c.isFavorite).length);
+                $('#totalReminders').text(Reminders.getAll().filter(r => !r.isCompleted).length);
+            }
+
+            // Back button
+            $('#backBtn').on('click', function () {
+                window.history.back();
+            });
+
+            // Add button (navigate to add.html)
+            $('#navAdd').on('click', function () {
+                window.location.href = 'add.html';
+            });
+
+            // Dark Mode toggle
+            $('#darkModeToggle').on('click', function () {
+                Theme.toggle();
+                $(this).toggleClass('active');
+            });
+
+            // Privacy toggle
+            $('#privacyToggle').on('click', function () {
+                if (Privacy.isEnabled()) {
+                    // Disable
+                    Privacy.disable();
+                    $(this).removeClass('active');
+                    App.showSnackbar('Privacy mode disabled');
+                } else {
+                    // Setup PIN
+                    $('#privacyContent').html(`
+            <p style="color: var(--text-secondary); margin-bottom: 16px;">
+              Set a 4-digit PIN to protect private contacts.
+            </p>
+            <input type="password" id="privacyPin" maxlength="4" placeholder="Enter 4-digit PIN" 
+              style="width: 100%; padding: 16px; text-align: center; font-size: 1.5rem; letter-spacing: 8px; 
+              border: 2px solid var(--border-color); border-radius: 12px; background: var(--bg-primary); 
+              color: var(--text-primary);">
+            <button id="setupPrivacyPin" style="width: 100%; margin-top: 16px; padding: 14px; 
+              background: var(--accent-primary); color: white; border: none; border-radius: 12px; 
+              font-size: 1rem; font-weight: 500; cursor: pointer;">
+              Enable Privacy Mode
+            </button>
+          `);
+                    $('#privacySetupModal').addClass('active');
+                }
+            });
+
+            $(document).on('click', '#setupPrivacyPin', function () {
+                const pin = $('#privacyPin').val();
+                if (pin.length === 4 && /^\d+$/.test(pin)) {
+                    Privacy.setupPin(pin);
+                    $('#privacySetupModal').removeClass('active');
+                    $('#privacyToggle').addClass('active');
+                    App.showSnackbar('Privacy mode enabled');
+                } else {
+                    App.showSnackbar('Please enter 4 digits');
+                }
+            });
+
+            $('#closePrivacyModal, #privacySetupModal').on('click', function (e) {
+                if (e.target === this || $(this).hasClass('modal-close')) {
+                    $('#privacySetupModal').removeClass('active');
+                }
+            });
+
+            // Export
+            $('#exportBtn').on('click', function () {
+                $('#exportModal').addClass('active');
+            });
+
+            $('#closeExportModal, #exportModal').on('click', function (e) {
+                if (e.target === this || $(this).hasClass('modal-close')) {
+                    $('#exportModal').removeClass('active');
+                }
+            });
+
+            function downloadFile(content, filename, type) {
+                const blob = new Blob([content], { type });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            $('#exportCSV').on('click', function () {
+                const contacts = Contacts.getAll();
+                let csv = 'First Name,Last Name,Phone,Email,Address\n';
+                contacts.forEach(c => {
+                    csv += `"${c.firstName}","${c.lastName}","${c.phone || ''}","${c.email || ''}","${c.address || ''}"\n`;
+                });
+                downloadFile(csv, 'contacts.csv', 'text/csv');
+                $('#exportModal').removeClass('active');
+                App.showSnackbar('Contacts exported as CSV');
+            });
+
+            $('#exportVCF').on('click', function () {
+                const contacts = Contacts.getAll();
+                let vcf = '';
+                contacts.forEach(c => {
+                    vcf += Contacts.generateVCard(c) + '\n';
+                });
+                downloadFile(vcf, 'contacts.vcf', 'text/vcard');
+                $('#exportModal').removeClass('active');
+                App.showSnackbar('Contacts exported as vCard');
+            });
+
+            $('#exportJSON').on('click', function () {
+                const contacts = Contacts.getAll();
+                downloadFile(JSON.stringify(contacts, null, 2), 'contacts.json', 'application/json');
+                $('#exportModal').removeClass('active');
+                App.showSnackbar('Contacts exported as JSON');
+            });
+
+            // Import
+            $('#importBtn').on('click', function () {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = '.json,.csv,.vcf';
+                input.onchange = function (e) {
+                    const file = e.target.files[0];
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        try {
+                            const content = e.target.result;
+                            let imported = [];
+
+                            if (file.name.endsWith('.json')) {
+                                imported = JSON.parse(content);
+                                imported.forEach(c => {
+                                    c.id = App.generateId();
+                                    Contacts.create(c);
+                                });
+                                App.showSnackbar(`Imported ${imported.length} contacts`);
+                            } else if (file.name.endsWith('.vcf')) {
+                                imported = parseVCF(content);
+                                imported.forEach(c => {
+                                    c.id = App.generateId();
+                                    Contacts.create(c);
+                                });
+                                App.showSnackbar(`Imported ${imported.length} contacts from VCF`);
+                            } else {
+                                App.showSnackbar('Only JSON and VCF import are supported');
+                            }
+                            loadSettings();
+                        } catch (err) {
+                            console.error('Import error:', err);
+                            App.showSnackbar('Error importing file');
+                        }
+                    };
+                    reader.readAsText(file);
+                };
+                input.click();
+            });
+
+            // Backup
+
+            // VCF Parser
+            function parseVCF(vcfContent) {
+                const contacts = [];
+                const vcards = vcfContent.split('BEGIN:VCARD');
+
+                vcards.forEach(vcard => {
+                    if (!vcard.trim() || !vcard.includes('END:VCARD')) return;
+
+                    const contact = {
+                        firstName: '',
+                        lastName: '',
+                        phone: '',
+                        email: '',
+                        address: '',
+                        company: '',
+                        jobTitle: '',
+                        notes: '',
+                        isFavorite: false,
+                        isEmergency: false,
+                        isPrivate: false,
+                        relationship: '',
+                        avatar: null,
+                        birthday: null,
+                        createdAt: new Date().toISOString(),
+                        updatedAt: new Date().toISOString(),
+                        labels: []
+                    };
+
+                    const lines = vcard.split('\n');
+                    lines.forEach(line => {
+                        line = line.trim();
+                        if (line.startsWith('FN:')) {
+                            const fullName = line.substring(3).split(' ');
+                            contact.firstName = fullName[0] || '';
+                            contact.lastName = fullName.slice(1).join(' ') || '';
+                        } else if (line.startsWith('N:')) {
+                            const nameParts = line.substring(2).split(';');
+                            contact.lastName = nameParts[0] || '';
+                            contact.firstName = nameParts[1] || '';
+                        } else if (line.startsWith('TEL')) {
+                            const phone = line.split(':')[1] || '';
+                            if (!contact.phone) contact.phone = phone; // Take first phone number
+                        } else if (line.startsWith('EMAIL')) {
+                            const email = line.split(':')[1] || '';
+                            if (!contact.email) contact.email = email; // Take first email
+                        } else if (line.startsWith('ADR')) {
+                            const address = line.split(':')[1] || '';
+                            if (!contact.address) contact.address = address.replace(/;/g, ' '); // Take first address
+                        } else if (line.startsWith('ORG:')) {
+                            contact.company = line.substring(4);
+                        } else if (line.startsWith('TITLE:')) {
+                            contact.jobTitle = line.substring(6);
+                        } else if (line.startsWith('NOTE:')) {
+                            contact.notes = line.substring(5);
+                        } else if (line.startsWith('BDAY:')) {
+                            contact.birthday = line.substring(5);
+                        }
+                    });
+
+                    // Only add contact if it has at least a name or phone
+                    if (contact.firstName || contact.lastName || contact.phone) {
+                        contacts.push(contact);
+                    }
+                });
+
+                return contacts;
+            }
+            $('#backupBtn').on('click', function () {
+                const backup = {
+                    contacts: App.storage.get(App.KEYS.CONTACTS),
+                    settings: App.storage.get(App.KEYS.SETTINGS),
+                    reminders: App.storage.get(App.KEYS.REMINDERS),
+                    theme: App.storage.get(App.KEYS.THEME)
+                };
+                downloadFile(JSON.stringify(backup, null, 2), 'contacts_backup.json', 'application/json');
+                App.showSnackbar('Backup created');
+            });
+
+            // Reset
+            $('#resetBtn').on('click', function () {
+                $('#resetModal').addClass('active');
+            });
+
+            $('#closeResetModal, #cancelReset, #resetModal').on('click', function (e) {
+                if (e.target === this || $(this).hasClass('modal-close') || $(this).attr('id') === 'cancelReset') {
+                    $('#resetModal').removeClass('active');
+                }
+            });
+
+            $('#confirmReset').on('click', function () {
+                App.storage.clear();
+                App.showSnackbar('All data reset');
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+            });
+
+            // Initial load
+            loadSettings();
+        });
+    </script>
+</body>
+
+</html>
